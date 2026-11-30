@@ -1,0 +1,7 @@
+# Illustrative Qwask example — not yet executable.
+
+system "Hello"
+
+let visitor = ask "What's your name?"
+
+show "Welcome, {visitor}!"

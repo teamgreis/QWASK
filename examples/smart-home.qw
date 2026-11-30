@@ -1,0 +1,22 @@
+# Illustrative Qwask example — not yet executable.
+
+world "SmartHome"
+
+entity Light {
+    state brightness = 0
+    state powered = false
+}
+
+when motion.detected {
+    Light.powered becomes true
+    Light.brightness becomes 80
+}
+
+when motion.inactive for 5 minutes {
+    Light.brightness becomes 0
+    Light.powered becomes false
+}
+
+always guarantee {
+    Light.brightness is between 0 and 100
+}
